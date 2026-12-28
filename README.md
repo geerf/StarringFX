@@ -4,6 +4,10 @@
 
 一个适用于 HarmonyOS 的 GPU「星环」粒子特效库——支持**聚字与聚二维码**。通过 XComponent 使用原生 C++（EGL / OpenGL ES 3）渲染：最高 12288 个环粒子 + 192 个尘埃全部由顶点着色器解析计算，稳定 60 fps。粒子群可聚成任意文字，也能聚成**手机可扫的二维码**。
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![HarmonyOS NEXT](https://img.shields.io/badge/HarmonyOS-NEXT%20API%2022%2B-0a59f7)](https://developer.huawei.com/consumer/cn/harmonyos/)
+[![Demo HAP](https://img.shields.io/badge/demo-HAP%20download-2ea043)](https://github.com/geerf/StarringFX/releases/tag/v1.0.0-demo)
+
 ---
 
 ## Preview / 效果预览
@@ -15,15 +19,6 @@
 The ring slowly rotates and breathes; particles twinkle, drift with jitter, and periodically "eject" small groups that fade out and refill. An entrance burst animates the ring from a bright center point on surface creation. Type any text and the swarm gathers into it; type a URL and it forms a QR code that a phone can actually scan; tap "散开回环" to release everything back into the ring.
 
 星环缓慢自转并整体呼吸；粒子闪烁、抖动漂移，并周期性向外「喷射」小股粒子后渐隐回填。surface 创建时粒子从中心亮点迸发入场。输入任意文字，粒子群会聚拢成字；输入网址则聚成手机可直接扫描的二维码；点击「散开回环」全部释放回星环。
-
-# StarringFX
-
-**A GPU-driven particle star-ring effect for HarmonyOS.** Luminous particles orbit like a ring, then gather into text or a scannable QR code — rendered by an analytic OpenGL ES 3 vertex shader on a dedicated 60 fps thread.
-
-**HarmonyOS 高性能粒子星环效果库**：粒子围绕星环旋转，也能平滑聚成文字或可扫描二维码；核心运动全部由顶点着色器解析计算，配合独立 EGL 渲染线程。
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![HarmonyOS NEXT](https://img.shields.io/badge/HarmonyOS-NEXT%20API%2022%2B-0a59f7)](https://developer.huawei.com/consumer/cn/harmonyos/)
 
 ## Features / 特性
 
@@ -66,12 +61,12 @@ The ring slowly rotates and breathes; particles twinkle, drift with jitter, and 
 ## Quick Start / 快速开始
 
 ```bash
-# command line build (unsigned HAP) — requires the HarmonyOS command line tools
-devecocli build
+# command line build — requires the HarmonyOS command line tools in PATH
+hvigorw assembleHap --mode module -p product=default -p module=entry@default -p buildMode=release --no-daemon
 # or simply open the project in DevEco Studio and press Build / Run
 ```
 
-The output HAP is at `entry/build/default/outputs/default/entry-default-unsigned.hap`.
+With your own signing config the signed demo HAP is at `entry/build/default/outputs/default/entry-default-signed.hap`; without signing, use `entry-default-unsigned.hap`. The already-built demo package can be downloaded from [Releases](https://github.com/geerf/StarringFX/releases/tag/v1.0.0-demo).
 
 The demo page (`entry/src/main/ets/pages/Index.ets`) renders the ring fullscreen and provides:
 
