@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "StarringFX demo entry module",
+  "main": "",
+  "author": "HuabanTech",
+  "license": "MIT",
+  "dependencies": {}
+}
